@@ -1,0 +1,380 @@
+[
+  {
+    "question": "Conte sua trajetória em QA e uma entrega relevante.",
+    "level": "Júnior / Pleno",
+    "stage": "RH",
+    "answer": "Conte contexto, responsabilidade, ação e resultado real. Não invente métricas.",
+    "sources": [
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      },
+      {
+        "title": "Source Meridian — Middle QE (Colômbia/Equador)",
+        "url": "https://job-boards.greenhouse.io/sourcemeridian/jobs/5515160008"
+      }
+    ]
+  },
+  {
+    "question": "Por que esta oportunidade?",
+    "level": "Júnior / Pleno",
+    "stage": "RH",
+    "answer": "Conecte os requisitos da vaga a exemplos de suas experiências.",
+    "sources": [
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      },
+      {
+        "title": "Source Meridian — Middle QE (Colômbia/Equador)",
+        "url": "https://job-boards.greenhouse.io/sourcemeridian/jobs/5515160008"
+      }
+    ]
+  },
+  {
+    "question": "Como lidar com um desacordo de bug com dev?",
+    "level": "Júnior / Pleno",
+    "stage": "RH",
+    "answer": "Traga evidência reproduzível, regra de negócio, impacto e alinhamento sem personalizar.",
+    "sources": [
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      },
+      {
+        "title": "Source Meridian — Middle QE (Colômbia/Equador)",
+        "url": "https://job-boards.greenhouse.io/sourcemeridian/jobs/5515160008"
+      }
+    ]
+  },
+  {
+    "question": "Como você comunica risco de release?",
+    "level": "Pleno",
+    "stage": "RH",
+    "answer": "Explique impacto, probabilidade, mitigação e risco residual.",
+    "sources": [
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      },
+      {
+        "title": "Source Meridian — Middle QE (Colômbia/Equador)",
+        "url": "https://job-boards.greenhouse.io/sourcemeridian/jobs/5515160008"
+      }
+    ]
+  },
+  {
+    "question": "Como desenhar testes para cadastro?",
+    "level": "Júnior",
+    "stage": "Técnica",
+    "answer": "Casos positivos, negativos, limites, campos obrigatórios e permissões.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "O que automatizar e o que explorar manualmente?",
+    "level": "Júnior / Pleno",
+    "stage": "Técnica",
+    "answer": "Automatize regressões críticas, estáveis e repetitivas; explore situações novas e comportamentos de usuário.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Como escolher um locator Playwright?",
+    "level": "Júnior",
+    "stage": "Técnica",
+    "answer": "Prefira role, nome, label e contratos testid; evite seletores frágeis.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Como evitar esperas arbitrárias?",
+    "level": "Júnior",
+    "stage": "Técnica",
+    "answer": "Use assertions web-first e auto-wait. Investigue as relações entre estado e ação, sem sleeps.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Quando POM vale a pena?",
+    "level": "Pleno",
+    "stage": "Técnica",
+    "answer": "Compartilhe ações reutilizáveis e estáveis, sem abstrações desnecessárias.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Teste passa localmente e falha no CI. E agora?",
+    "level": "Pleno",
+    "stage": "Técnica",
+    "answer": "Examine trace, rede, console, dados, ambiente e sincronização; classifique falha de produto, teste ou infraestrutura.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Como garantir isolamento de testes?",
+    "level": "Pleno",
+    "stage": "Técnica",
+    "answer": "Dados independentes e setup/cleanup previsíveis; evite estado compartilhado.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Uma API retornou HTTP 200. Está validada?",
+    "level": "Júnior / Pleno",
+    "stage": "Técnica",
+    "answer": "Não. Valide schema, conteúdo, ID, permissões e persistência; cubra erros esperados.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Como organizar os testes em uma pipeline?",
+    "level": "Pleno",
+    "stage": "Técnica",
+    "answer": "Smoke em PR, regressão mais ampla em janelas apropriadas, artifacts e diagnóstico de falhas.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Como avaliar código produzido por IA?",
+    "level": "Pleno",
+    "stage": "Técnica",
+    "answer": "Compare com requisito, revise diff e assertions, teste casos negativos e injete falhas. Proteja dados confidenciais.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "A IA sugere remover uma assertion que falha.",
+    "level": "Pleno",
+    "stage": "Caso",
+    "answer": "Só altere se a regra de negócio justificar; não esconda defeitos para obter verde.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Demonstração em 15 minutos: automatize login.",
+    "level": "Júnior",
+    "stage": "Caso",
+    "answer": "Cenário válido verifica estado autenticado; cenário negativo confirma erro e ausência de acesso.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Toast de sucesso mas pedido ausente.",
+    "level": "Pleno",
+    "stage": "Caso",
+    "answer": "Capture ID, reconsulte API, verifique persistência e duplicação; não confie só no toast.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Tem pouco tempo para liberar versão. O que priorizar?",
+    "level": "Pleno",
+    "stage": "Caso",
+    "answer": "Impacto × probabilidade, fluxos críticos, mudanças recentes, risco comunicado e pendências explicitadas.",
+    "sources": [
+      {
+        "title": "Playwright — boas práticas",
+        "url": "https://playwright.dev/docs/best-practices"
+      },
+      {
+        "title": "Playwright — rastreamento",
+        "url": "https://playwright.dev/docs/trace-viewer"
+      },
+      {
+        "title": "Mitratech — Quality Engineer II (Índia)",
+        "url": "https://job-boards.greenhouse.io/mitratech/jobs/8403222"
+      }
+    ]
+  },
+  {
+    "question": "Relato público — entrevista whiteboard QA (junho/2026, aproximado)",
+    "stage": "Relato anedótico",
+    "level": "Nível não confirmado",
+    "answer": "Discussão descreve prática curta de login. Não é prova de que o formato se repita nem uma questão oficial.",
+    "sources": [
+      {
+        "title": "Discussão pública Reddit",
+        "url": "https://www.reddit.com/r/QualityAssurance/comments/1twbn27/qa_automation_whiteboard_interview/"
+      }
+    ]
+  },
+  {
+    "question": "Relato público — expectativa de entrevista Playwright (novembro/2026, aproximado)",
+    "stage": "Relato anedótico",
+    "answer": "Candidato antecipava uma hora de TypeScript/POM sem IA; não há confirmação do resultado.",
+    "sources": [
+      {
+        "title": "Discussão pública Reddit",
+        "url": "https://www.reddit.com/r/QualityAssurance/comments/1y4jowt/playwright_upcoming_interview_requesting_advice/"
+      }
+    ]
+  },
+  {
+    "question": "Relato público — entrevista SDET (outubro/2026, aproximado)",
+    "stage": "Relato anedótico",
+    "answer": "Relato menciona exercício de framework e três testes em trinta minutos. Experiência autodeclarada, não padrão universal.",
+    "sources": [
+      {
+        "title": "Discussão pública Reddit",
+        "url": "https://www.reddit.com/r/QualityAssurance/comments/1wz607z/sdet_interview/"
+      }
+    ]
+  }
+]
