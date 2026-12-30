@@ -26,7 +26,7 @@ function exactTime(raw,precision=""){if(precision&&norm(precision)!=="data/hora"
 function latency(pub,submitted){const a=pub?exactTime(pub.date,pub.precision):null,b=submitted?exactTime(submitted.date,submitted.precision):null;return a!==null&&b!==null&&b>=a?b-a:null}
 function latest(list){return list.filter(Boolean).sort((a,b)=>(exactTime(a)??Date.parse(parseDay(a))??0)-(exactTime(b)??Date.parse(parseDay(b))??0)).at(-1)||""}
 function makeModel(tabs,now=new Date()){
- const jobs=rows(tabs.Candidaturas).map(r=>({company:clean(r[0]),title:clean(r[1]),level:clean(r[2]),mode:clean(r[3]),requirements:clean(r[4]),link:clean(r[5]),discovered:clean(r[6]),submitted:clean(r[7]),status:clean(r[8]),stage:clean(r[9]),lastCheck:clean(r[10]),cv:clean(r[11]),agent:clean(r[12]),evidence:clean(r[13])}));
+ const jobs=rows(tabs.Candidaturas).map(r=>({company:clean(r[0]),title:clean(r[1]),level:clean(r[2]),mode:clean(r[3]),requirements:clean(r[4]),link:clean(r[5]),discovered:clean(r[6]),submitted:clean(r[7]),status:clean(r[8]),stage:clean(r[9]),lastCheck:clean(r[10]),cv:clean(r[11]),agent:clean(r[12]),evidence:clean(r[13]),atsScore:clean(r[14])!==""&&Number.isFinite(Number(clean(r[14])))&&Number(clean(r[14]))>=0&&Number(clean(r[14]))<=100?Number(clean(r[14])):null,atsLink:clean(r[15])}));
  const ranks=rows(tabs.Priorização).filter(r=>clean(r[0])).map(r=>({company:clean(r[0]),title:clean(r[1]),link:clean(r[2]),score:clean(r[8]),coverage:clean(r[9]),gap:clean(r[10]),checked:clean(r[11]),action:clean(r[12])}));
  const ops=rows(tabs.Operação).map(r=>({start:clean(r[0]),end:clean(r[1]),sources:clean(r[2]),jobs:clean(r[3]),submissions:clean(r[4]),result:clean(r[7]),lastSubmission:clean(r[8]),note:clean(r[9])}));
  const events=rows(tabs.Eventos).map(r=>({key:clean(r[0]),company:clean(r[1]),title:clean(r[2]),event:clean(r[3]),date:clean(r[4]),precision:clean(r[5]),stage:clean(r[6]),feedback:clean(r[7]),cv:clean(r[8]),type:clean(r[9]),evidence:clean(r[10]),recorded:clean(r[11])}));
@@ -38,7 +38,21 @@ function makeModel(tabs,now=new Date()){
  unique.forEach(e=>{let k=parseDay(e.date);if(k)daily.set(k,(daily.get(k)||0)+1)});
  const salaries=rows(tabs.Remuneração).map(r=>({company:clean(r[1]),title:clean(r[2]),link:clean(r[0]),reference:clean(r[3]),location:clean(r[5]),min:clean(r[6]),max:clean(r[7]),average:clean(r[8]),unit:clean(r[9]),regime:clean(r[4]),sample:clean(r[10]),reported:clean(r[11]),consulted:clean(r[12]),source:clean(r[13]),note:clean(r[14])}));
  jobs.forEach(j=>{j.rank=ranks.find(r=>matchJob(j,r,jobs));j.salaries=salaries.filter(r=>matchJob(j,r,jobs));j.events=events.filter(e=>matchJob(j,e,jobs));j.publication=j.events.find(e=>norm(e.event)==="publicacao");j.application=j.events.find(e=>e.event==="Candidatura confirmada"&&e.date);j.latencyMs=latency(j.publication,j.application);});
- return {jobs,ranks,ops,events,confirmed:unique.length,today:daily.get(today)||0,daily:[...daily.entries()].sort().slice(-14),lastCheck:latest(ops.map(o=>o.end)),lastSubmission:latest([...ops.map(o=>o.lastSubmission),...unique.map(e=>e.date)]),pending:jobs.filter(j=>["Etapa pendente","Submissão não confirmada","Em preparação"].includes(j.status)).length,funnel:[["Candidaturas",unique.length],["Triagens concluídas",countEvent("Triagem concluída")],["Convites RH",countEvent("Entrevista RH convocada")],["Convites técnicos",countEvent("Entrevista técnica convocada")],["Propostas",countEvent("Proposta real recebida")]],unknownDates:unique.filter(e=>!parseDay(e.date)).length};
+ return {jobs,ranks,ops,events,atsStats:atsStats(jobs),confirmed:unique.length,today:daily.get(today)||0,daily:[...daily.entries()].sort().slice(-14),lastCheck:latest(ops.map(o=>o.end)),lastSubmission:latest([...ops.map(o=>o.lastSubmission),...unique.map(e=>e.date)]),pending:jobs.filter(j=>["Etapa pendente","Submissão não confirmada","Em preparação"].includes(j.status)).length,funnel:[["Candidaturas",unique.length],["Triagens concluídas",countEvent("Triagem concluída")],["Convites RH",countEvent("Entrevista RH convocada")],["Convites técnicos",countEvent("Entrevista técnica convocada")],["Propostas",countEvent("Proposta real recebida")]],unknownDates:unique.filter(e=>!parseDay(e.date)).length};
+}
+function atsOutcome(j){
+ const submitted=!!j.application||["Submetida confirmada","Rejeitada","Retorno"].includes(j.status)||(!!j.submitted&&j.status==="Etapa pendente");
+ if(!submitted)return "Não enviada";
+ if(j.status==="Rejeitada"||(j.events||[]).some(e=>e.event==="Rejeição"))return "Rejeitada";
+ if((j.events||[]).some(e=>["Triagem concluída","Entrevista RH convocada","Entrevista técnica convocada","Proposta real recebida"].includes(e.event)))return "Avançou";
+ return "Sem avanço confirmado";
+}
+function atsStats(jobs){
+ const bands=[{label:"85–100",min:85,max:100},{label:"70–84",min:70,max:84},{label:"0–69",min:0,max:69}].map(b=>({...b,rejected:0,advanced:0,pending:0,total:0}));
+ const unknown={rejected:0,advanced:0,pending:0,total:0};
+ let scored=0,submitted=0;
+ jobs.forEach(j=>{const outcome=atsOutcome(j);if(outcome==="Não enviada")return;submitted++;const valid=j.atsScore!==null&&/^Confirmado\s*—/.test(j.atsLink);const target=valid?bands.find(b=>j.atsScore>=b.min&&j.atsScore<=b.max):unknown;if(!target)return;if(valid)scored++;target.total++;target[outcome==="Rejeitada"?"rejected":outcome==="Avançou"?"advanced":"pending"]++});
+ return {bands,unknown,scored,submitted};
 }
 function filterJobs(jobs,search,status,level){const q=norm(search);return jobs.filter(j=>(!status||j.status===status)&&(!level||j.level===level)&&(!q||norm([j.company,j.title,j.requirements,j.mode,j.stage,j.status].join(" ")).includes(q)))}
 
@@ -74,5 +88,5 @@ function sortJobs(jobs,order="recent"){
   return b.index-a.index;
  }).map(x=>x.job);
 }
-const api={makeModel,filterJobs,sortJobs,jobTimeline,timelineStamp,parseDay,localDay,norm,href,ids,exactTime,latency};if(typeof module!=="undefined")module.exports=api;else root.RadarModel=api;
+const api={makeModel,atsOutcome,atsStats,filterJobs,sortJobs,jobTimeline,timelineStamp,parseDay,localDay,norm,href,ids,exactTime,latency};if(typeof module!=="undefined")module.exports=api;else root.RadarModel=api;
 })(globalThis);
