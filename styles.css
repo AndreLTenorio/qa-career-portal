@@ -16,3 +16,6 @@
 .job-check-date{font-size:12px}
 @media(max-width:850px){#vagas .filter{grid-template-columns:1fr 1fr}#vagas .filter label:first-child{grid-column:1/-1}.job-dates{gap:4px 12px}.job-main{gap:7px}.job-main strong{flex-basis:100%;font-size:16px}}
 @media(max-width:420px){#vagas .filter{grid-template-columns:1fr}.job-dates{display:grid;gap:4px}}
+
+/* ATS outcome comparison */
+.ats-card{margin-top:16px}.ats-coverage{font-weight:650;color:var(--text)}.ats-table{display:grid;grid-template-columns:minmax(95px,1.5fr) repeat(4,minmax(0,1fr));gap:0;align-items:center;margin:14px 0;font-size:13px}.ats-table>*{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center;overflow-wrap:anywhere}.ats-table>*:nth-child(5n+1){text-align:left}.ats-th{font-size:11px;color:var(--muted)}.ats-badge{font-weight:650;border:1px dashed var(--muted)}.ats-confirmed{border-style:solid;border-color:var(--accent)}.ats-rejected{font-weight:700}.ats-card small{display:block;line-height:1.5}@media(max-width:520px){.ats-table{font-size:12px;grid-template-columns:minmax(85px,1.4fr) repeat(4,minmax(0,1fr))}.ats-table>*{padding:9px 2px}.ats-th{font-size:10px}}
