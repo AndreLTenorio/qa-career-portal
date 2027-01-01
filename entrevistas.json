@@ -16,6 +16,62 @@
     ]
   },
   {
+    "question": "Fale sobre você em 30 segundos.",
+    "level": "Júnior / Pleno",
+    "stage": "RH",
+    "answer": "Apresente formação, experiência atual e uma contribuição concreta. Deixe o aprofundamento técnico para o próximo momento.",
+    "sources": []
+  },
+  {
+    "question": "Qual contribuição profissional mais te orgulha?",
+    "level": "Júnior / Pleno",
+    "stage": "RH",
+    "answer": "Explique a situação inicial, suas ações e o resultado real. Não invente métricas.",
+    "sources": []
+  },
+  {
+    "question": "O que é RAG e como você usa no QA?",
+    "level": "Júnior / Pleno",
+    "stage": "Técnica",
+    "answer": "Explique recuperação de informações externas relevantes antes da geração, distinguindo o conceito da simples existência de documentação.",
+    "sources": []
+  },
+  {
+    "question": "Por que você chama seu fluxo de Agentic RAG?",
+    "level": "Júnior / Pleno",
+    "stage": "Técnica",
+    "answer": "Explique como um agente decide consultar fontes, reúne contexto e revisa resultados. Diferencie o fluxo aplicado da infraestrutura.",
+    "sources": []
+  },
+  {
+    "question": "Você implementou um sistema RAG do zero?",
+    "level": "Júnior / Pleno",
+    "stage": "Técnica",
+    "answer": "Separe uso de ferramentas e organização do conhecimento de implementação de indexação, embeddings e infraestrutura própria.",
+    "sources": []
+  },
+  {
+    "question": "Como você explicaria o fluxo de RAG com um exemplo prático?",
+    "level": "Júnior / Pleno",
+    "stage": "Caso",
+    "answer": "Use uma situação concreta ou exemplo explicitamente hipotético: requisito, consulta de fontes, comparação de resultados, revisão e registro.",
+    "sources": []
+  },
+  {
+    "question": "Como você garante que o agente não inventa regras?",
+    "level": "Júnior / Pleno",
+    "stage": "Técnica",
+    "answer": "Verifique a relevância, a fidelidade às fontes, regras conflitantes ou ausentes e consistência. Não confunda revisão humana com avaliação automatizada.",
+    "sources": []
+  },
+  {
+    "question": "Como você atua como referência de QA sem ter cargo formal de liderança?",
+    "level": "Júnior / Pleno",
+    "stage": "RH",
+    "answer": "Descreva responsabilidades e colaboração, sem confundir autonomia com cargo formal.",
+    "sources": []
+  },
+  {
     "question": "Por que esta oportunidade?",
     "level": "Júnior / Pleno",
     "stage": "RH",
